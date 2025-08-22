@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>প্রোফাইল আপডেট</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin:0; padding:0;
+    background: url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1920&auto=format&fit=crop") no-repeat center/cover;
+    background-size: cover;
+    color: white;
+  }
+
+  .container {
+    background: rgba(0,0,0,0.7);
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 15px;
+  }
+
+  h1 { text-align:center; margin-bottom:20px; }
+
+  label { display:block; margin-top:15px; margin-bottom:5px; }
+  input, select, button {
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:none;
+    font-size:16px;
+  }
+
+  button {
+    margin-top:20px;
+    background-color:#16a34a;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  button:hover { background-color:#138040; }
+
+  .section-title {
+    margin-top:25px;
+    font-weight:bold;
+    text-decoration:underline;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>প্রোফাইল আপডেট</h1>
+
+  <form id="profileForm">
+    <!-- সাধারণ ইনফো -->
+    <label for="name">নাম</label>
+    <input type="text" id="name" name="name" placeholder="আপনার নাম">
+
+    <label for="mobile">মোবাইল নম্বর</label>
+    <input type="tel" id="mobile" name="mobile" placeholder="১১ ডিজিট" pattern="[0-9]{11}">
+
+    <label for="address">ঠিকানা</label>
+    <input type="text" id="address" name="address" placeholder="আপনার ঠিকানা">
+
+    <!-- ডোনার স্পেসিফিক -->
+    <div class="section-title">ডোনার তথ্য</div>
+
+    <label for="blood">ব্লাড গ্রুপ</label>
+    <select id="blood" name="blood">
+      <option value="">-- নির্বাচন করুন --</option>
+      <option value="A+">A+</option>
+      <option value="A-">A-</option>
+      <option value="B+">B+</option>
+      <option value="B-">B-</option>
+      <option value="O+">O+</option>
+      <option value="O-">O-</option>
+      <option value="AB+">AB+</option>
+      <option value="AB-">AB-</option>
+    </select>
+
+    <label for="health">হেলথ কন্ডিশন (যদি থাকে)</label>
+    <input type="text" id="health" name="health" placeholder="ডায়াবেটিস, হেপাটাইটিস">
+
+    <label for="count">ডোনেশন সংখ্যা</label>
+    <input type="number" id="count" name="count" min="0" placeholder="কতবার ব্লাড দিয়েছেন">
+
+
+    <!-- সাবমিট বাটন -->
+    <button type="submit">আপডেট করুন</button>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById("profileForm");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    // এখানে লিংক দিতে হবে আপনার সফলতা পেজে
+    window.location.href = "profile_success.html";
+  });
+</script>
+
+</body>
+</html>

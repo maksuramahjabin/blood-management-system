@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title> ব্লাড ও এম্বুলেন্স পোর্টাল</title>
+
+  <style>
+    :root{
+      --bg-overlay: rgba(0,0,0,.45);
+      --btn: #16a34a;           /* green */
+      --btn2:#2563eb;           /* blue  */
+      --btn3:#f59e0b;           /* amber */
+      --btn4:#ef4444;           /* red   */
+      --btn-text:#ffffff;
+      --card-bg: rgba(255,255,255,.10);
+      --border: rgba(255,255,255,.25);
+      --ring: rgba(59,130,246,.6);
+      --text:#ffffff;
+      --muted:#e5e7eb;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Noto Sans Bengali", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      /* 🔁 আপনার ইমেজ লিংক এখানে বদলান */
+     background:
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        url("./images/home.jpg") no-repeat center / cover fixed;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:880px;
+    }
+
+    .card{
+      backdrop-filter: blur(6px);
+      background: var(--card-bg);
+      border:1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    header{
+      text-align:center;
+      margin-bottom: 18px;
+    }
+    .title{
+      font-weight:800; font-size: clamp(22px, 3.8vw, 34px);
+      line-height:1.15; margin:0 0 6px;
+      text-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .subtitle{
+      margin:0; font-size:14px; color:var(--muted); opacity:.95;
+    }
+
+    .grid{
+      display:grid;
+      gap:14px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px){
+      .grid{grid-template-columns: 1fr 1fr}
+    }
+
+    .btn{
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      padding:16px 18px;
+      border-radius: 14px;
+      text-decoration:none;
+      color:var(--btn-text);
+      font-weight:700;
+      font-size:18px;
+      border:1px solid rgba(255,255,255,.18);
+      transform: translateZ(0);
+      transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease, opacity .12s ease;
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+    }
+    .btn:focus-visible{
+      outline: 3px solid var(--ring);
+      outline-offset: 3px;
+    }
+    .btn:hover{ transform: translateY(-2px); }
+    .btn:active{ transform: translateY(0); }
+
+    .b1{ background: linear-gradient(135deg, #22c55e, var(--btn)); }
+    .b2{ background: linear-gradient(135deg, #60a5fa, var(--btn2)); }
+    .b3{ background: linear-gradient(135deg, #fbbf24, var(--btn3)); }
+    .b4{ background: linear-gradient(135deg, #fb7185, var(--btn4)); }
+
+    .footer{
+      text-align:center; margin-top:16px; font-size:12px; color:#f3f4f6; opacity:.85;
+    }
+
+    /* small helper icons (emoji) */
+    .ico{font-size:20px; line-height:1}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-labelledby="homeTitle">
+      <header>
+        <h1 id="homeTitle" class="title">ব্লাড ও এম্বুলেন্স পোর্টাল</h1>
+        <p class="subtitle">দয়া করে প্রয়োজনীয় অপশনটি বেছে নিন</p>
+      </header>
+
+      <div class="grid" role="navigation" aria-label="প্রধান অপশনসমূহ">
+        <!-- Donor Registration -->
+        <a class="btn b1" href="donor_registration.html">
+          <span class="ico">🩸</span> ডোনার রেজিস্ট্রেশন
+        </a>
+
+        <!-- Driver Registration -->
+        <a class="btn b2" href="driver_registration.html">
+          <span class="ico">🚑</span> এম্বুলেন্স চালক রেজিস্ট্রেশন
+        </a>
+
+        <!-- Donor Login -->
+        <a class="btn b3" href="donor_login.html">
+          <span class="ico">🔐</span> ডোনার আইডি লগইন
+        </a>
+
+        <!-- Driver Login -->
+        <a class="btn b4" href="driver_login.html">
+          <span class="ico">🔑</span> চালক আইডি লগইন
+        </a>
+      </div>
+
+      <p class="footer">© ২০২৫ —  ব্লাড ও এম্বুলেন্স পোর্টাল</p>
+    </section>
+  </main>
+</body>
+</html>

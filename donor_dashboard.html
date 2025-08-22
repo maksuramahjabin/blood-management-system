@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ডোনার ড্যাশবোর্ড</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1920&auto=format&fit=crop") no-repeat center/cover;
+      background-size: cover;
+      color: white;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background: rgba(0,0,0,0.7);
+    }
+    .header h2 {
+      margin: 0;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .user-info img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .dashboard {
+      background: rgba(0,0,0,0.7);
+      margin: 40px auto;
+      padding: 30px 40px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 900px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .dashboard h1 {
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      flex: 1 1 200px;
+      padding: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      color: white;
+      background-color: #16a34a;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: #138040;
+    }
+
+    a.logout {
+      display: inline-block;
+      margin-top: 30px;
+      color: #facc15;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a.logout:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- হেডার -->
+  <div class="header">
+    <h2>ডোনার ড্যাশবোর্ড</h2>
+    <div class="user-info">
+      <span>Maksura Mahjabin</span>
+      <img src="https://images.unsplash.com/photo-1603415526960-f9e2e1c16d60?q=80&w=100&auto=format&fit=crop" alt="User Photo">
+    </div>
+  </div>
+
+  <!-- মূল কার্ড -->
+  <div class="dashboard">
+    <h1>স্বাগতম, ডোনার!</h1>
+    <p>আপনার ড্যাশবোর্ডে লগইন করেছেন। নিচের অপশনগুলো ব্যবহার করুন।</p>
+
+    <!-- বাটনগুলো -->
+    <div class="buttons">
+      <a href="donor_search.html" class="btn">ব্লাড ডোনার সার্চ</a>
+      <a href="ambulance_search.html" class="btn">এম্বুলেন্স সার্চ</a>
+      <a href="profile_update.html" class="btn">প্রোফাইল আপডেট</a>
+    </div>
+
+    <a href="home page.html" class="logout">লগআউট এবং হোমপেজে ফিরুন</a>
+  </div>
+
+</body>
+</html>

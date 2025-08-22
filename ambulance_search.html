@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>এম্বুলেন্স সার্চ</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1920&auto=format&fit=crop") no-repeat center/cover;
+    background-size: cover;
+    color: white;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    background: rgba(0,0,0,0.7);
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 15px;
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 25px;
+  }
+  label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+  }
+  select, button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+  }
+  button {
+    margin-top: 20px;
+    background-color: #16a34a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button:hover {
+    background-color: #138040;
+  }
+  table {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  th, td {
+    padding: 10px;
+    border-bottom: 1px solid #fff;
+  }
+  th {
+    background-color: rgba(255,255,255,0.2);
+  }
+  .no-result {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 18px;
+    color: #facc15;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>এম্বুলেন্স সার্চ</h1>
+
+  <label for="division">বিভাগ</label>
+  <select id="division">
+    <option value="">-- নির্বাচন করুন --</option>
+    <option value="ঢাকা">ঢাকা</option>
+    <option value="খুলনা">খুলনা</option>
+    <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+  </select>
+
+  <label for="district">জেলা</label>
+  <select id="district">
+    <option value="">-- নির্বাচন করুন --</option>
+    <option value="ঢাকা সদর">ঢাকা সদর</option>
+    <option value="গাজীপুর">গাজীপুর</option>
+    <option value="খুলনা সদর">খুলনা সদর</option>
+    <option value="চট্টগ্রাম সদর">চট্টগ্রাম সদর</option>
+  </select>
+
+  <label for="vehicle">গাড়ির ধরণ</label>
+  <select id="vehicle">
+    <option value="">-- নির্বাচন করুন --</option>
+    <option value="AC">AC</option>
+    <option value="Non-AC">Non-AC</option>
+    <option value="ICU">ICU</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <button onclick="searchDrivers()">সার্চ করুন</button>
+
+  <div id="results"></div>
+</div>
+
+<script>
+  // উদাহরণ চালক ডেটা
+const drivers = [
+  { name: "তাসিন", division: "খুলনা", district: "খুলনা সদর", vehicle: "AC", mobile: "01712345678" },
+  { name: "সারা", division: "ঢাকা", district: "ঢাকা সদর", vehicle: "Non-AC", mobile: "01812345678" },
+  { name: "রহিম", division: "চট্টগ্রাম", district: "চট্টগ্রাম সদর", vehicle: "ICU", mobile: "01912345678" },
+  { name: "সুলতানা", division: "খুলনা", district: "খুলনা সদর", vehicle: "Other", mobile: "01787654321" },
+  { name: "জাহিদ", division: "ঢাকা", district: "গাজীপুর", vehicle: "AC", mobile: "01887654321" },
+  { name: "নাহিদ", division: "চট্টগ্রাম", district: "চট্টগ্রাম সদর", vehicle: "Non-AC", mobile: "01987654321" },
+  { name: "সাবিনা", division: "ঢাকা", district: "ঢাকা সদর", vehicle: "ICU", mobile: "01823456789" },
+  { name: "আলম", division: "খুলনা", district: "খুলনা সদর", vehicle: "Other", mobile: "01723456789" },
+  { name: "রিমা", division: "ঢাকা", district: "গাজীপুর", vehicle: "AC", mobile: "01834567890" },
+  { name: "সোহেল", division: "চট্টগ্রাম", district: "চট্টগ্রাম সদর", vehicle: "Non-AC", mobile: "01934567890" }
+];
+
+
+  function searchDrivers() {
+    const division = document.getElementById("division").value;
+    const district = document.getElementById("district").value;
+    const vehicle = document.getElementById("vehicle").value;
+
+    const filtered = drivers.filter(d =>
+      (division === "" || d.division === division) &&
+      (district === "" || d.district === district) &&
+      (vehicle === "" || d.vehicle === vehicle)
+    );
+
+    const resultsDiv = document.getElementById("results");
+    if(filtered.length === 0){
+      resultsDiv.innerHTML = '<div class="no-result">কোনো রেজাল্ট পাওয়া যায়নি</div>';
+      return;
+    }
+
+    let table = '<table><tr><th>নাম</th><th>বিভাগ</th><th>জেলা</th><th>গাড়ির ধরণ</th></tr>';
+    filtered.forEach(d => {
+      table += `<tr><td>${d.name}</td><td>${d.division}</td><td>${d.district}</td><td>${d.vehicle}</td></tr>`;
+    });
+    table += '</table>';
+    resultsDiv.innerHTML = table;
+  }
+</script>
+
+</body>
+</html>

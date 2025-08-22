@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>চালক আইডি লগইন</title>
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background: url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1920&auto=format&fit=crop") no-repeat center/cover;
+      background-size: cover;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      color:white;
+    }
+    .login-card{
+      background: rgba(0,0,0,0.7);
+      padding: 30px 35px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      width:100%;
+      max-width:400px;
+      text-align:center;
+    }
+    h2{
+      margin-bottom:25px;
+    }
+    input{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border-radius:8px;
+      border:none;
+      font-size:16px;
+    }
+    button{
+      width:100%;
+      padding:14px;
+      margin-top:15px;
+      background-color:#2563eb;
+      border:none;
+      border-radius:8px;
+      font-size:18px;
+      font-weight:bold;
+      color:white;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    button:hover{
+      background-color:#1d4ed8;
+    }
+    a{
+      display:block;
+      margin-top:15px;
+      color:#facc15;
+      text-decoration:none;
+    }
+    a:hover{
+      text-decoration:underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <h2>চালক আইডি লগইন</h2>
+    <form action="driver_dashboard.html" method="GET">
+      <input type="text" name="mobile" placeholder="মোবাইল নম্বর" >
+      <input type="password" name="password" placeholder="পাসওয়ার্ড" >
+      <button type="submit">লগইন</button>
+    </form>
+    <a href="#">পাসওয়ার্ড ভুলে গেছেন?</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>চালক এভেইলেবিলিটি আপডেট</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin:0;
+    background: url("https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1920&auto=format&fit=crop") no-repeat center/cover;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+  }
+
+  .container {
+    background: rgba(0,0,0,0.7);
+    padding: 30px 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    width: 90%;
+    max-width: 400px;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+  }
+
+  select, button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    margin-top: 15px;
+  }
+
+  button {
+    background-color: #16a34a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background-color: #138040;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>এভেইলেবিলিটি আপডেট করুন</h1>
+
+  <form id="availabilityForm">
+    <label for="availability">আপনার বর্তমান এভেইলেবিলিটি</label>
+    <select id="availability" name="availability">
+      <option value="">-- নির্বাচন করুন --</option>
+      <option value="Available">Available</option>
+      <option value="Not Available">Not Available</option>
+    </select>
+
+    <button type="submit">আপডেট করুন</button>
+  </form>
+</div>
+
+</body>
+</html>
